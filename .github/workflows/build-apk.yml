@@ -16,6 +16,8 @@ jobs:
   build-apk:
     name: Test & Build APK
     runs-on: ubuntu-latest
+    env:
+      HAS_RELEASE_SIGNING: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
 
     steps:
       - name: Checkout repository
@@ -28,26 +30,35 @@ jobs:
           java-version: '21'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: 'platform-tools'
 
-      - name: Accept Android SDK licenses and install SDK 36.1
+      - name: Install Android SDK 36.1 & accept licenses
         shell: bash
         run: |
-          set -o pipefail
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "platform-tools" "build-tools;36.0.0" "platforms;android-36" "platforms;android-36.1" || true
+          SDK_MGR="$(command -v sdkmanager || echo "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager")"
+          if [ -x "$SDK_MGR" ]; then
+            yes | "$SDK_MGR" --licenses > /dev/null 2>&1 || true
+            "$SDK_MGR" --install "platform-tools" "build-tools;36.0.0" "platforms;android-36" "platforms;android-36.1" || true
+          fi
 
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
 
+      - name: Verify Gradle and Java environment
+        run: gradle --version
+
       - name: Prepare debug keystore
         shell: bash
         run: |
           if [ ! -f debug.keystore ]; then
             if [ -f debug.keystore.base64 ]; then
-              base64 -d debug.keystore.base64 > debug.keystore
+              tr -d '\r\n' < debug.keystore.base64 | base64 -d > debug.keystore
             else
               keytool -genkeypair -v -keystore debug.keystore \
                 -storepass android -alias androiddebugkey -keypass android \
@@ -57,10 +68,10 @@ jobs:
           fi
 
       - name: Run unit & Robolectric tests
-        run: gradle testDebugUnitTest --no-daemon
+        run: gradle :app:testDebugUnitTest --no-daemon
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle :app:assembleDebug --no-daemon
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
@@ -71,7 +82,7 @@ jobs:
           retention-days: 30
 
       - name: Build Signed Release APK (if signing secrets configured)
-        if: ${{ secrets.KEYSTORE_BASE64 && secrets.STORE_PASSWORD && secrets.KEY_PASSWORD }}
+        if: env.HAS_RELEASE_SIGNING == 'true'
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -79,10 +90,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > my-upload-key.jks
-          gradle assembleRelease --no-daemon
+          gradle :app:assembleRelease --no-daemon
 
       - name: Upload Signed Release APK
-        if: ${{ secrets.KEYSTORE_BASE64 && secrets.STORE_PASSWORD && secrets.KEY_PASSWORD }}
+        if: env.HAS_RELEASE_SIGNING == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Alifs-IQ-Test-release-apk
