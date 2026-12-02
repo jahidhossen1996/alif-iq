@@ -9,12 +9,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -59,6 +61,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.data.local.AppSettingsEntity
@@ -289,14 +292,19 @@ fun SettingsScreen(
             Button(
                 onClick = onOpenParentDashboard,
                 shape = RoundedCornerShape(18.dp),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(54.dp)
+                    .heightIn(min = 54.dp)
                     .testTag("settings_parent_button")
             ) {
                 Icon(Icons.Filled.SupervisorAccount, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(BiStrings.parentDashboard(language))
+                Text(
+                    text = BiStrings.parentDashboard(language),
+                    textAlign = TextAlign.Center,
+                    maxLines = 2
+                )
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -402,9 +410,14 @@ fun ParentDashboardScreen(
                                 }
                             },
                             shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier.fillMaxWidth().height(50.dp).testTag("parent_gate_submit")
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("parent_gate_submit")
                         ) {
-                            Text(if (language == AppLanguage.BANGLA) "প্রবেশ করুন" else "Unlock Dashboard")
+                            Text(
+                                text = if (language == AppLanguage.BANGLA) "প্রবেশ করুন" else "Unlock Dashboard",
+                                textAlign = TextAlign.Center,
+                                maxLines = 2
+                            )
                         }
                     }
                 }
@@ -483,11 +496,16 @@ fun ParentDashboardScreen(
                     onClick = { showResetConfirm = true },
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = GentleRed),
                     shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth().height(52.dp).testTag("parent_reset_button")
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("parent_reset_button")
                 ) {
                     Icon(Icons.Filled.DeleteForever, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(if (language == AppLanguage.BANGLA) "সব অগ্রগতি রিসেট করুন" else "Reset All Child Progress")
+                    Text(
+                        text = if (language == AppLanguage.BANGLA) "সব অগ্রগতি রিসেট করুন" else "Reset All Child Progress",
+                        textAlign = TextAlign.Center,
+                        maxLines = 2
+                    )
                 }
             }
         }

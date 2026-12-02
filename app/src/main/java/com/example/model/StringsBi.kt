@@ -63,4 +63,14 @@ object BiStrings {
     fun unlockedLabel(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "আনলকড" else "Unlocked"
     fun lockedLabel(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "তালাবদ্ধ" else "Locked"
     fun completedLabel(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "সম্পন্ন" else "Completed"
+
+    fun candyTrailTitle(lang: AppLanguage) =
+        if (lang == AppLanguage.BANGLA) "লেভেল যাত্রা (১ – ৫০০)" else "Level Journey (1 – 500)"
+
+    fun doneBadge(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "শেষ ✓" else "Done ✓"
+    fun playNowBadge(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "খেলো!" else "PLAY"
+    fun unfinishedBadge(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "বাকি" else "Open"
+    fun hardShortBadge(lang: AppLanguage) = if (lang == AppLanguage.BANGLA) "কঠিন" else "HARD"
+    fun jumpToCurrentLevel(lang: AppLanguage, level: Int) =
+        if (lang == AppLanguage.BANGLA) "বর্তমান ধাপ $level" else "Go to Lv $level"
 }

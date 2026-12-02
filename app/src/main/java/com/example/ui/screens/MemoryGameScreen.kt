@@ -315,11 +315,16 @@ fun MemoryGameScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = { gameNonce++ },
-                            colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen)
+                            colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
                         ) {
                             Icon(Icons.Filled.Refresh, contentDescription = null)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text(if (language == AppLanguage.BANGLA) "আবার খেলো" else "Play Again")
+                            Text(
+                                text = if (language == AppLanguage.BANGLA) "আবার খেলো" else "Play Again",
+                                textAlign = TextAlign.Center,
+                                maxLines = 2
+                            )
                         }
                     }
                 }

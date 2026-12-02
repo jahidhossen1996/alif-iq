@@ -11,12 +11,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -60,6 +64,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.ActiveQuizState
 import com.example.R
@@ -133,7 +138,10 @@ fun QuizScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier.testTag("quiz_back_button")
@@ -149,7 +157,8 @@ fun QuizScreen(
                             text = if (language == AppLanguage.BANGLA) quizState.practiceTitleBn else quizState.practiceTitleEn,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = if (isHard) CosmicGold else SkyBlueDark
+                            color = if (isHard) CosmicGold else SkyBlueDark,
+                            maxLines = 2
                         )
                     }
                 }
@@ -523,27 +532,43 @@ fun QuizScreen(
                                     if (quizState.mode == QuizMode.ADVENTURE) {
                                         if (eval.isCorrect) {
                                             Row(
-                                                modifier = Modifier.fillMaxWidth(),
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(IntrinsicSize.Max),
                                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                                             ) {
                                                 OutlinedButton(
                                                     onClick = onBack,
                                                     shape = RoundedCornerShape(16.dp),
-                                                    modifier = Modifier.weight(1f).height(52.dp)
+                                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxHeight()
+                                                        .heightIn(min = 52.dp)
                                                 ) {
-                                                    Text(BiStrings.backToMap(language))
+                                                    Text(
+                                                        text = BiStrings.backToMap(language),
+                                                        textAlign = TextAlign.Center,
+                                                        maxLines = 2
+                                                    )
                                                 }
                                                 if (question.level < 500) {
                                                     Button(
                                                         onClick = onNextAdventureLevel,
                                                         shape = RoundedCornerShape(16.dp),
                                                         colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen),
+                                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                                         modifier = Modifier
                                                             .weight(1f)
-                                                            .height(52.dp)
+                                                            .fillMaxHeight()
+                                                            .heightIn(min = 52.dp)
                                                             .testTag("next_level_button")
                                                     ) {
-                                                        Text(BiStrings.nextLevel(language))
+                                                        Text(
+                                                            text = BiStrings.nextLevel(language),
+                                                            textAlign = TextAlign.Center,
+                                                            maxLines = 2
+                                                        )
                                                         Spacer(modifier = Modifier.width(6.dp))
                                                         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
                                                     }
@@ -551,57 +576,89 @@ fun QuizScreen(
                                             }
                                         } else {
                                             Row(
-                                                modifier = Modifier.fillMaxWidth(),
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(IntrinsicSize.Max),
                                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                                             ) {
                                                 OutlinedButton(
                                                     onClick = onBack,
                                                     shape = RoundedCornerShape(16.dp),
-                                                    modifier = Modifier.weight(1f).height(52.dp)
+                                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxHeight()
+                                                        .heightIn(min = 52.dp)
                                                 ) {
-                                                    Text(BiStrings.backToMap(language))
+                                                    Text(
+                                                        text = BiStrings.backToMap(language),
+                                                        textAlign = TextAlign.Center,
+                                                        maxLines = 2
+                                                    )
                                                 }
                                                 Button(
                                                     onClick = onRetryAdventure,
                                                     shape = RoundedCornerShape(16.dp),
                                                     colors = ButtonDefaults.buttonColors(containerColor = SkyBluePrimary),
+                                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                                     modifier = Modifier
                                                         .weight(1f)
-                                                        .height(52.dp)
+                                                        .fillMaxHeight()
+                                                        .heightIn(min = 52.dp)
                                                         .testTag("retry_level_button")
                                                 ) {
                                                     Icon(Icons.Filled.Refresh, contentDescription = null)
                                                     Spacer(modifier = Modifier.width(6.dp))
-                                                    Text(BiStrings.tryAgain(language))
+                                                    Text(
+                                                        text = BiStrings.tryAgain(language),
+                                                        textAlign = TextAlign.Center,
+                                                        maxLines = 2
+                                                    )
                                                 }
                                             }
                                         }
                                     } else {
                                         Row(
-                                            modifier = Modifier.fillMaxWidth(),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(IntrinsicSize.Max),
                                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                                         ) {
                                             if (!eval.isCorrect) {
                                                 OutlinedButton(
                                                     onClick = onRetryPractice,
                                                     shape = RoundedCornerShape(16.dp),
-                                                    modifier = Modifier.weight(1f).height(52.dp)
+                                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxHeight()
+                                                        .heightIn(min = 52.dp)
                                                 ) {
                                                     Icon(Icons.Filled.Refresh, contentDescription = null)
                                                     Spacer(modifier = Modifier.width(6.dp))
-                                                    Text(BiStrings.tryAgain(language))
+                                                    Text(
+                                                        text = BiStrings.tryAgain(language),
+                                                        textAlign = TextAlign.Center,
+                                                        maxLines = 2
+                                                    )
                                                 }
                                             }
                                             Button(
                                                 onClick = onNextPracticeQuestion,
                                                 shape = RoundedCornerShape(16.dp),
                                                 colors = ButtonDefaults.buttonColors(containerColor = SkyBluePrimary),
+                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                                 modifier = Modifier
                                                     .weight(1f)
-                                                    .height(52.dp)
+                                                    .fillMaxHeight()
+                                                    .heightIn(min = 52.dp)
                                                     .testTag("next_practice_button")
                                             ) {
-                                                Text(BiStrings.nextQuestion(language))
+                                                Text(
+                                                    text = BiStrings.nextQuestion(language),
+                                                    textAlign = TextAlign.Center,
+                                                    maxLines = 2
+                                                )
                                                 Spacer(modifier = Modifier.width(6.dp))
                                                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
                                             }

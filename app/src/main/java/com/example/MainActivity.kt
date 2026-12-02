@@ -77,6 +77,7 @@ fun AlifIqApp(viewModel: MainViewModel = viewModel()) {
                 composable(ROUTE_HOME) {
                     HomeScreen(
                         progress = progress,
+                        completions = levelCompletions,
                         language = language,
                         onToggleLanguage = { viewModel.toggleLanguage() },
                         onPlayNow = {
@@ -85,6 +86,10 @@ fun AlifIqApp(viewModel: MainViewModel = viewModel()) {
                         },
                         onContinueGame = {
                             viewModel.startAdventureAtLevel(progress.highestUnlockedLevel)
+                            navController.navigate(ROUTE_QUIZ)
+                        },
+                        onSelectLevel = { level ->
+                            viewModel.startAdventureAtLevel(level)
                             navController.navigate(ROUTE_QUIZ)
                         },
                         onOpenAdventureMap = { navController.navigate(ROUTE_MAP) },
