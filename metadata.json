@@ -1,0 +1,6 @@
+{
+  "name": "Alif's IQ Test",
+  "description": "A child-friendly bilingual (Bangla & English) offline educational brain-training quiz game for kids aged 6-10 with 500 levels across 5 worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
